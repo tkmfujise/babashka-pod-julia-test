@@ -9,7 +9,6 @@ VARS = ["execute!", "exit"]
 
 
 logger = open("log/debug.log", "a")
-terminating = false
 
 
 function debug(str::Any)
@@ -79,7 +78,6 @@ try
         result  = handle_message(message) |> bencode
         debug(result)
         write(stdout, result)
-        terminating && terminate()
     end
 catch e
     if isa(e, InterruptException)
